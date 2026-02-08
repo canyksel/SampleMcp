@@ -1,0 +1,58 @@
+@Host.Http_HostAddress = http://localhost:5293
+
+POST {{Host.Http_HostAddress}}/api/mcp
+Content-Type: application/json
+Accept: application/json
+
+{
+  "jsonrpc": "2.0",
+  "method": "tools/list",
+  "id": 1
+}
+
+###
+
+POST {{Host.Http_HostAddress}}/api/mcp
+Content-Type: application/json
+Accept: application/json
+
+{
+  "jsonrpc": "2.0",
+  "method": "tools/call",
+  "params": {
+    "name": "loan.search_offers",
+    "arguments": {
+      "amount": 50000,
+      "termMonths": 24
+    }
+  },
+  "id": "req-1"
+}
+
+###
+
+
+POST {{Host.Http_HostAddress}}/api/mcp
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "method": "tools/call",
+  "params": {
+    "name": "loan.search_offers",
+    "arguments": {
+      "amount": 50000
+    }
+  }
+}
+
+###
+
+POST {{Host.Http_HostAddress}}/api/mcp
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "method": "tools/unknown",
+  "id": 99
+}
